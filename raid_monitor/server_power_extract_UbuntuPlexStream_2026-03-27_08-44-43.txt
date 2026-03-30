@@ -1,0 +1,580 @@
+============================================================
+SERVER POWER EXTRACT
+============================================================
+Hostname      : UbuntuPlexStream
+Date          : ven. 27 mars 2026 08:44:43 EDT
+Kernel        : 6.8.0-106-generic
+OS            : Ubuntu 22.04.5 LTS
+
+
+============================================================
+SYSTEM / MOTHERBOARD
+============================================================
+	Manufacturer: ASUS
+	Product Name: All Series
+	Version: System Version
+	Serial Number: System Serial Number
+
+	Manufacturer: ASUSTeK COMPUTER INC.
+	Product Name: Z97-PRO
+	Version: Rev 1.xx
+	Serial Number: 140627450400764
+
+	Manufacturer: To Be Filled By O.E.M.
+	Type: Desktop
+	Version: To Be Filled By O.E.M.
+	Serial Number: To Be Filled By O.E.M.
+
+============================================================
+CPU
+============================================================
+Architecture :                           x86_64
+Mode(s) opératoire(s) des processeurs :  32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Boutisme :                               Little Endian
+Processeur(s) :                          8
+Liste de processeur(s) en ligne :        0-7
+Identifiant constructeur :               GenuineIntel
+Nom de modèle :                          Intel(R) Core(TM) i7-4790K CPU @ 4.00GHz
+Famille de processeur :                  6
+Modèle :                                 60
+Thread(s) par cœur :                     2
+Cœur(s) par socket :                     4
+Socket(s) :                              1
+Révision :                               3
+Vitesse maximale du processeur en MHz :  3600,0000
+Vitesse minimale du processeur en MHz :  800,0000
+BogoMIPS :                               9141.50
+Drapaux :                                fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm cpuid_fault epb pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid xsaveopt dtherm arat pln pts vnmi md_clear flush_l1d ibpb_exit_to_user
+Virtualisation :                         VT-x
+Cache L1d :                              128 KiB (4 instances)
+Cache L1i :                              128 KiB (4 instances)
+Cache L2 :                               1 MiB (4 instances)
+Cache L3 :                               8 MiB (1 instance)
+Nœud(s) NUMA :                           1
+Nœud NUMA 0 de processeur(s) :           0-7
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             KVM: Mitigation: VMX disabled
+Vulnerability L1tf:                      Mitigation; PTE Inversion; VMX conditional cache flushes, SMT vulnerable
+Vulnerability Mds:                       Mitigation; Clear CPU buffers; SMT vulnerable
+Vulnerability Meltdown:                  Mitigation; PTI
+Vulnerability Mmio stale data:           Unknown: No mitigations
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Mitigation; Microcode
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+
+--- CPU model(s) ---
+      8 model name	: Intel(R) Core(TM) i7-4790K CPU @ 4.00GHz
+
+--- Socket / core count estimate ---
+Physical socket count (estimate): 1
+Logical CPU entries             : 8
+
+============================================================
+MEMORY
+============================================================
+               total       utilisé      libre     partagé tamp/cache   disponible
+Mem:            15Gi       3,0Gi       895Mi       114Mi        11Gi        12Gi
+Échange:      1,7Gi       0,0Ki       1,7Gi
+
+--- Detailed DIMM inventory ---
+
+============================================================
+PCIe / GPU / ADD-IN CARDS
+============================================================
+00:00.0 Host bridge [0600]: Intel Corporation 4th Gen Core Processor DRAM Controller [8086:0c00] (rev 06)
+00:01.0 PCI bridge [0604]: Intel Corporation Xeon E3-1200 v3/4th Gen Core Processor PCI Express x16 Controller [8086:0c01] (rev 06)
+00:01.1 PCI bridge [0604]: Intel Corporation Xeon E3-1200 v3/4th Gen Core Processor PCI Express x8 Controller [8086:0c05] (rev 06)
+00:14.0 USB controller [0c03]: Intel Corporation 9 Series Chipset Family USB xHCI Controller [8086:8cb1]
+00:16.0 Communication controller [0780]: Intel Corporation 9 Series Chipset Family ME Interface #1 [8086:8cba]
+00:19.0 Ethernet controller [0200]: Intel Corporation Ethernet Connection (2) I218-V [8086:15a1]
+00:1a.0 USB controller [0c03]: Intel Corporation 9 Series Chipset Family USB EHCI Controller #2 [8086:8cad]
+00:1b.0 Audio device [0403]: Intel Corporation 9 Series Chipset Family HD Audio Controller [8086:8ca0]
+00:1c.0 PCI bridge [0604]: Intel Corporation 9 Series Chipset Family PCI Express Root Port 1 [8086:8c90] (rev d0)
+00:1c.3 PCI bridge [0604]: Intel Corporation 9 Series Chipset Family PCI Express Root Port 4 [8086:8c96] (rev d0)
+00:1c.6 PCI bridge [0604]: Intel Corporation 9 Series Chipset Family PCI Express Root Port 7 [8086:8c9c] (rev d0)
+00:1d.0 USB controller [0c03]: Intel Corporation 9 Series Chipset Family USB EHCI Controller #1 [8086:8ca6]
+00:1f.0 ISA bridge [0601]: Intel Corporation Z97 Chipset LPC Controller [8086:8cc4]
+00:1f.2 SATA controller [0106]: Intel Corporation 9 Series Chipset Family SATA Controller [AHCI Mode] [8086:8c82]
+00:1f.3 SMBus [0c05]: Intel Corporation 9 Series Chipset Family SMBus Controller [8086:8ca2]
+01:00.0 VGA compatible controller [0300]: NVIDIA Corporation TU106 [GeForce RTX 2070 Rev. A] [10de:1f07] (rev a1)
+01:00.1 Audio device [0403]: NVIDIA Corporation TU106 High Definition Audio Controller [10de:10f9] (rev a1)
+01:00.2 USB controller [0c03]: NVIDIA Corporation TU106 USB 3.1 Host Controller [10de:1ada] (rev a1)
+01:00.3 Serial bus controller [0c80]: NVIDIA Corporation TU106 USB Type-C UCSI Controller [10de:1adb] (rev a1)
+02:00.0 Serial Attached SCSI controller [0107]: Broadcom / LSI SAS3008 PCI-Express Fusion-MPT SAS-3 [1000:0097] (rev 02)
+04:00.0 PCI bridge [0604]: ASMedia Technology Inc. ASM1184e 4-Port PCIe x1 Gen2 Packet Switch [1b21:1184]
+05:01.0 PCI bridge [0604]: ASMedia Technology Inc. ASM1184e 4-Port PCIe x1 Gen2 Packet Switch [1b21:1184]
+05:03.0 PCI bridge [0604]: ASMedia Technology Inc. ASM1184e 4-Port PCIe x1 Gen2 Packet Switch [1b21:1184]
+05:05.0 PCI bridge [0604]: ASMedia Technology Inc. ASM1184e 4-Port PCIe x1 Gen2 Packet Switch [1b21:1184]
+05:07.0 PCI bridge [0604]: ASMedia Technology Inc. ASM1184e 4-Port PCIe x1 Gen2 Packet Switch [1b21:1184]
+09:00.0 SATA controller [0106]: ASMedia Technology Inc. ASM1062 Serial ATA Controller [1b21:0612] (rev 02)
+0a:00.0 USB controller [0c03]: ASMedia Technology Inc. ASM1042A USB 3.0 Host Controller [1b21:1142]
+
+--- PCIe devices (filtered) ---
+00:14.0 USB controller [0c03]: Intel Corporation 9 Series Chipset Family USB xHCI Controller [8086:8cb1]
+00:19.0 Ethernet controller [0200]: Intel Corporation Ethernet Connection (2) I218-V [8086:15a1]
+00:1a.0 USB controller [0c03]: Intel Corporation 9 Series Chipset Family USB EHCI Controller #2 [8086:8cad]
+00:1d.0 USB controller [0c03]: Intel Corporation 9 Series Chipset Family USB EHCI Controller #1 [8086:8ca6]
+00:1f.2 SATA controller [0106]: Intel Corporation 9 Series Chipset Family SATA Controller [AHCI Mode] [8086:8c82]
+01:00.0 VGA compatible controller [0300]: NVIDIA Corporation TU106 [GeForce RTX 2070 Rev. A] [10de:1f07] (rev a1)
+01:00.2 USB controller [0c03]: NVIDIA Corporation TU106 USB 3.1 Host Controller [10de:1ada] (rev a1)
+01:00.3 Serial bus controller [0c80]: NVIDIA Corporation TU106 USB Type-C UCSI Controller [10de:1adb] (rev a1)
+02:00.0 Serial Attached SCSI controller [0107]: Broadcom / LSI SAS3008 PCI-Express Fusion-MPT SAS-3 [1000:0097] (rev 02)
+09:00.0 SATA controller [0106]: ASMedia Technology Inc. ASM1062 Serial ATA Controller [1b21:0612] (rev 02)
+0a:00.0 USB controller [0c03]: ASMedia Technology Inc. ASM1042A USB 3.0 Host Controller [1b21:1142]
+
+============================================================
+GPU DETAILS
+============================================================
+--- lspci -vv for GPU 01:00.0 ---
+01:00.0 VGA compatible controller: NVIDIA Corporation TU106 [GeForce RTX 2070 Rev. A] (rev a1) (prog-if 00 [VGA controller])
+	Subsystem: ASUSTeK Computer Inc. TU106 [GeForce RTX 2070 Rev. A]
+	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
+	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+	Latency: 0
+	Interrupt: pin A routed to IRQ 65
+	IOMMU group: 1
+	Region 0: Memory at de000000 (32-bit, non-prefetchable) [size=16M]
+	Region 1: Memory at c0000000 (64-bit, prefetchable) [size=256M]
+	Region 3: Memory at d0000000 (64-bit, prefetchable) [size=32M]
+	Region 5: I/O ports at e000 [size=128]
+	Expansion ROM at 000c0000 [virtual] [disabled] [size=128K]
+	Capabilities: [60] Power Management version 3
+		Flags: PMEClk- DSI- D1- D2- AuxCurrent=375mA PME(D0+,D1-,D2-,D3hot+,D3cold-)
+		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+	Capabilities: [68] MSI: Enable+ Count=1/1 Maskable- 64bit+
+		Address: 00000000fee007f8  Data: 0000
+	Capabilities: [78] Express (v2) Legacy Endpoint, MSI 00
+		DevCap:	MaxPayload 256 bytes, PhantFunc 0, Latency L0s unlimited, L1 <64us
+			ExtTag+ AttnBtn- AttnInd- PwrInd- RBE+ FLReset+
+		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop- FLReset-
+			MaxPayload 128 bytes, MaxReadReq 512 bytes
+		DevSta:	CorrErr+ NonFatalErr- FatalErr- UnsupReq- AuxPwr- TransPend-
+		LnkCap:	Port #0, Speed 5GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <512ns, L1 <16us
+			ClockPM+ Surprise- LLActRep- BwNot- ASPMOptComp+
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, Disabled- CommClk+
+			ExtSynch- ClockPM+ AutWidDis- BWInt- AutBWInt-
+		LnkSta:	Speed 2.5GT/s (downgraded), Width x8 (downgraded)
+			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+		DevCap2: Completion Timeout: Range AB, TimeoutDis+ NROPrPrP- LTR+
+			 10BitTagComp- 10BitTagReq- OBFF Via message, ExtFmt- EETLPPrefix-
+			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+			 FRS-
+			 AtomicOpsCap: 32bit- 64bit- 128bitCAS-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- LTR+ OBFF Disabled,
+			 AtomicOpsCtl: ReqEn-
+		LnkCap2: Supported Link Speeds: 2.5-5GT/s, Crosslink- Retimer- 2Retimers- DRS-
+		LnkCtl2: Target Link Speed: 5GT/s, EnterCompliance- SpeedDis-
+			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+			 Compliance De-emphasis: -6dB
+		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+			 Retimer- 2Retimers- CrosslinkRes: unsupported
+	Capabilities: [100 v1] Virtual Channel
+		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+		Arb:	Fixed- WRR32- WRR64- WRR128-
+		Ctrl:	ArbSelect=Fixed
+		Status:	InProgress-
+		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=01
+			Status:	NegoPending- InProgress-
+	Capabilities: [250 v1] Latency Tolerance Reporting
+		Max snoop latency: 34326183936ns
+		Max no snoop latency: 34326183936ns
+	Capabilities: [258 v1] L1 PM Substates
+		L1SubCap: PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+ L1_PM_Substates+
+			  PortCommonModeRestoreTime=255us PortTPowerOnTime=10us
+		L1SubCtl1: PCI-PM_L1.2- PCI-PM_L1.1- ASPM_L1.2- ASPM_L1.1-
+			   T_CommonMode=0us LTR1.2_Threshold=0ns
+		L1SubCtl2: T_PwrOn=10us
+	Capabilities: [128 v1] Power Budgeting <?>
+	Capabilities: [420 v2] Advanced Error Reporting
+		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP- ECRC- UnsupReq- ACSViol-
+		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP- ECRC- UnsupReq- ACSViol-
+		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+ ECRC- UnsupReq- ACSViol-
+		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout+ AdvNonFatalErr-
+		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr+
+		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+		HeaderLog: 00000000 00000000 00000000 00000000
+	Capabilities: [600 v1] Vendor Specific Information: ID=0001 Rev=1 Len=024 <?>
+	Capabilities: [900 v1] Null
+	Capabilities: [bb0 v1] Physical Resizable BAR
+		BAR 0: current size: 16MB, supported: 16MB
+		BAR 1: current size: 256MB, supported: 64MB 128MB 256MB
+		BAR 3: current size: 32MB, supported: 32MB
+	Kernel driver in use: nvidia
+	Kernel modules: nvidiafb, nouveau, nvidia_drm, nvidia
+
+
+
+--- NVIDIA details ---
+GPU 0: NVIDIA GeForce RTX 2070 (UUID: GPU-9f316012-9bee-f5a8-5f51-4b4bb51f109b)
+
+Fri Mar 27 08:44:43 2026       
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 470.256.02   Driver Version: 470.256.02   CUDA Version: 11.4     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|                               |                      |               MIG M. |
+|===============================+======================+======================|
+|   0  NVIDIA GeForce ...  Off  | 00000000:01:00.0 Off |                  N/A |
+| 24%   28C    P8    18W / 215W |     83MiB /  7979MiB |      0%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
+                                                                               
++-----------------------------------------------------------------------------+
+| Processes:                                                                  |
+|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
+|        ID   ID                                                   Usage      |
+|=============================================================================|
+|    0   N/A  N/A      2015      G   /usr/lib/xorg/Xorg                 71MiB |
+|    0   N/A  N/A      3698      G   /usr/bin/gnome-shell                7MiB |
++-----------------------------------------------------------------------------+
+
+============================================================
+STORAGE - BLOCK DEVICES
+============================================================
+NAME   MODEL                SERIAL             SIZE ROTA TYPE TRAN
+loop0                                            4K    0 loop 
+loop1                                           13M    0 loop 
+loop2                                         13,4M    0 loop 
+loop3                                          105M    0 loop 
+loop4                                         55,5M    0 loop 
+loop5                                        105,1M    0 loop 
+loop6                                         55,5M    0 loop 
+loop8                                         63,8M    0 loop 
+loop9                                           74M    0 loop 
+loop10                                          74M    0 loop 
+loop11                                        66,9M    0 loop 
+loop12                                        66,8M    0 loop 
+loop13                                       116,9M    0 loop 
+loop14                                       116,6M    0 loop 
+loop15                                        82,1M    0 loop 
+loop16                                        96,4M    0 loop 
+loop17                                       255,2M    0 loop 
+loop18                                       164,8M    0 loop 
+loop19                                       218,4M    0 loop 
+loop20                                       349,7M    0 loop 
+loop21                                       531,4M    0 loop 
+loop22                                       606,1M    0 loop 
+loop23                                        91,7M    0 loop 
+loop24                                         395M    0 loop 
+loop25                                       290,8M    0 loop 
+loop26                                        89,7M    0 loop 
+loop27                                        89,7M    0 loop 
+loop28                                         2,8M    0 loop 
+loop29                                        12,9M    0 loop 
+loop30                                        12,2M    0 loop 
+loop31                                        48,1M    0 loop 
+loop32                                        48,4M    0 loop 
+loop33                                       196,6M    0 loop 
+loop34                                        63,8M    0 loop 
+sda    WUH721414AL5201      9JJ1RPNT          12,7T    1 disk sas
+sdb    WUH721414AL5201      9MHVU9TU          12,7T    1 disk sas
+sdc    WUH721414AL5201      9MHVXE5U          12,7T    1 disk sas
+sdd    WUH721414AL5201      9LHRNDSG          12,7T    1 disk sas
+sde    WUH721414AL5201      9MHVVKJU          12,7T    1 disk sas
+sdf    WUH721414AL5201      9KGMLAPL          12,7T    1 disk sas
+sdg    WUH721414AL5201      Y5KNZE6C          12,7T    1 disk sas
+sdh    WUH721414AL5201      9JJ0PPAT          12,7T    1 disk sas
+sdi    KINGSTON SH103S3240G 50026B774402038A 223,6G    0 disk sata
+sdj    STORAGE DEVICE       000000000547         0B    1 disk usb
+sdk    STORAGE DEVICE       000000000547         0B    1 disk usb
+sdl    STORAGE DEVICE       000000000547         0B    1 disk usb
+sdm    STORAGE DEVICE       000000000547         0B    1 disk usb
+sdn    STORAGE DEVICE       000000000547         0B    1 disk usb
+
+--- /dev/disk/by-id ---
+total 0
+lrwxrwxrwx 1 root root  9 mars  24 19:42 ata-KINGSTON_SH103S3240G_50026B774402038A -> ../../sdi
+lrwxrwxrwx 1 root root 10 mars  24 19:42 ata-KINGSTON_SH103S3240G_50026B774402038A-part1 -> ../../sdi1
+lrwxrwxrwx 1 root root 10 mars  24 19:42 ata-KINGSTON_SH103S3240G_50026B774402038A-part2 -> ../../sdi2
+lrwxrwxrwx 1 root root 10 mars  24 19:42 ata-KINGSTON_SH103S3240G_50026B774402038A-part3 -> ../../sdi3
+lrwxrwxrwx 1 root root 10 mars  24 19:42 ata-KINGSTON_SH103S3240G_50026B774402038A-part4 -> ../../sdi4
+lrwxrwxrwx 1 root root 10 mars  24 19:42 ata-KINGSTON_SH103S3240G_50026B774402038A-part5 -> ../../sdi5
+lrwxrwxrwx 1 root root  9 mars  24 19:42 md-name-UbuntuPlexStream:1 -> ../../md1
+lrwxrwxrwx 1 root root  9 mars  24 19:42 md-uuid-5fc82d44:5632ccd6:57ff64dd:1622b7f3 -> ../../md1
+lrwxrwxrwx 1 root root  9 mars  27 08:40 scsi-35000cca2587201b0 -> ../../sdh
+lrwxrwxrwx 1 root root  9 mars  27 08:35 scsi-35000cca25873e258 -> ../../sda
+lrwxrwxrwx 1 root root  9 mars  26 16:02 scsi-35000cca259239fa8 -> ../../sdf
+lrwxrwxrwx 1 root root  9 mars  26 16:02 scsi-35000cca28ecf4098 -> ../../sdg
+lrwxrwxrwx 1 root root  9 mars  27 01:08 scsi-35000cca28f619128 -> ../../sdd
+lrwxrwxrwx 1 root root  9 mars  24 19:42 scsi-35000cca2906920bc -> ../../sdb
+lrwxrwxrwx 1 root root  9 mars  27 07:05 scsi-35000cca290693380 -> ../../sde
+lrwxrwxrwx 1 root root  9 mars  27 07:06 scsi-35000cca290694f6c -> ../../sdc
+lrwxrwxrwx 1 root root  9 mars  24 19:42 usb-Generic_STORAGE_DEVICE_000000000547-0:0 -> ../../sdj
+lrwxrwxrwx 1 root root  9 mars  24 19:42 usb-Generic_STORAGE_DEVICE_000000000547-0:1 -> ../../sdk
+lrwxrwxrwx 1 root root  9 mars  24 19:42 usb-Generic_STORAGE_DEVICE_000000000547-0:2 -> ../../sdl
+lrwxrwxrwx 1 root root  9 mars  24 19:42 usb-Generic_STORAGE_DEVICE_000000000547-0:3 -> ../../sdm
+lrwxrwxrwx 1 root root  9 mars  24 19:42 usb-Generic_STORAGE_DEVICE_000000000547-0:4 -> ../../sdn
+lrwxrwxrwx 1 root root  9 mars  27 08:40 wwn-0x5000cca2587201b0 -> ../../sdh
+lrwxrwxrwx 1 root root  9 mars  27 08:35 wwn-0x5000cca25873e258 -> ../../sda
+lrwxrwxrwx 1 root root  9 mars  26 16:02 wwn-0x5000cca259239fa8 -> ../../sdf
+lrwxrwxrwx 1 root root  9 mars  26 16:02 wwn-0x5000cca28ecf4098 -> ../../sdg
+lrwxrwxrwx 1 root root  9 mars  27 01:08 wwn-0x5000cca28f619128 -> ../../sdd
+lrwxrwxrwx 1 root root  9 mars  24 19:42 wwn-0x5000cca2906920bc -> ../../sdb
+lrwxrwxrwx 1 root root  9 mars  27 07:05 wwn-0x5000cca290693380 -> ../../sde
+lrwxrwxrwx 1 root root  9 mars  27 07:06 wwn-0x5000cca290694f6c -> ../../sdc
+lrwxrwxrwx 1 root root  9 mars  24 19:42 wwn-0x50026b774402038a -> ../../sdi
+lrwxrwxrwx 1 root root 10 mars  24 19:42 wwn-0x50026b774402038a-part1 -> ../../sdi1
+lrwxrwxrwx 1 root root 10 mars  24 19:42 wwn-0x50026b774402038a-part2 -> ../../sdi2
+lrwxrwxrwx 1 root root 10 mars  24 19:42 wwn-0x50026b774402038a-part3 -> ../../sdi3
+lrwxrwxrwx 1 root root 10 mars  24 19:42 wwn-0x50026b774402038a-part4 -> ../../sdi4
+lrwxrwxrwx 1 root root 10 mars  24 19:42 wwn-0x50026b774402038a-part5 -> ../../sdi5
+
+============================================================
+STORAGE - DETAILED DRIVE INVENTORY
+============================================================
+
+--- Drive: /dev/sda ---
+Product:              WUH721414AL5201
+User Capacity:        14 000 519 643 136 bytes [14,0 TB]
+Rotation Rate:        7200 rpm
+Form Factor:          3.5 inches
+Serial number:        9JJ1RPNT
+
+--- Drive: /dev/sdb ---
+Product:              WUH721414AL5201
+User Capacity:        14 000 519 643 136 bytes [14,0 TB]
+Rotation Rate:        7200 rpm
+Form Factor:          3.5 inches
+Serial number:        9MHVU9TU
+
+--- Drive: /dev/sdc ---
+Product:              WUH721414AL5201
+User Capacity:        14 000 519 643 136 bytes [14,0 TB]
+Rotation Rate:        7200 rpm
+Form Factor:          3.5 inches
+Serial number:        9MHVXE5U
+
+--- Drive: /dev/sdd ---
+Product:              WUH721414AL5201
+User Capacity:        14 000 519 643 136 bytes [14,0 TB]
+Rotation Rate:        7200 rpm
+Form Factor:          3.5 inches
+Serial number:        9LHRNDSG
+
+--- Drive: /dev/sde ---
+Product:              WUH721414AL5201
+User Capacity:        14 000 519 643 136 bytes [14,0 TB]
+Rotation Rate:        7200 rpm
+Form Factor:          3.5 inches
+Serial number:        9MHVVKJU
+
+--- Drive: /dev/sdf ---
+Product:              WUH721414AL5201
+User Capacity:        14 000 519 643 136 bytes [14,0 TB]
+Rotation Rate:        7200 rpm
+Form Factor:          3.5 inches
+Serial number:        9KGMLAPL
+
+--- Drive: /dev/sdg ---
+Product:              WUH721414AL5201
+User Capacity:        14 000 519 643 136 bytes [14,0 TB]
+Rotation Rate:        7200 rpm
+Form Factor:          3.5 inches
+Serial number:        Y5KNZE6C
+
+--- Drive: /dev/sdh ---
+Product:              WUH721414AL5201
+User Capacity:        14 000 519 643 136 bytes [14,0 TB]
+Rotation Rate:        7200 rpm
+Form Factor:          3.5 inches
+Serial number:        9JJ0PPAT
+
+--- Drive: /dev/sdi ---
+Device Model:     KINGSTON SH103S3240G
+Serial Number:    50026B774402038A
+Firmware Version: 521ABBF0
+User Capacity:    240 057 409 536 bytes [240 GB]
+Rotation Rate:    Solid State Device
+SATA Version is:  SATA 3.0, 6.0 Gb/s (current: 6.0 Gb/s)
+
+--- Drive: /dev/sdj ---
+
+--- Drive: /dev/sdk ---
+
+--- Drive: /dev/sdl ---
+
+--- Drive: /dev/sdm ---
+
+--- Drive: /dev/sdn ---
+
+============================================================
+RAID / HBA / CONTROLLERS
+============================================================
+--- /proc/mdstat ---
+Personalities : [raid6] [raid5] [raid4] [raid0] [raid1] [raid10] 
+md1 : active raid6 sdg[9] sdf[8] sdd[7] sdh[6] sda[5] sdb[0] sde[1] sdc[4]
+      68361251840 blocks super 1.2 level 6, 512k chunk, algorithm 18 [8/7] [UUUUUU_U]
+      [======>..............]  reshape = 31.0% (4241183232/13672250368) finish=2244.1min speed=70041K/sec
+      bitmap: 59/102 pages [236KB], 65536KB chunk
+
+unused devices: <none>
+
+--- mdadm --detail /dev/md1 ---
+/dev/md1:
+           Version : 1.2
+     Creation Time : Wed Nov 27 11:23:16 2024
+        Raid Level : raid6
+        Array Size : 68361251840 (63.67 TiB 70.00 TB)
+     Used Dev Size : 13672250368 (12.73 TiB 14.00 TB)
+      Raid Devices : 8
+     Total Devices : 8
+       Persistence : Superblock is persistent
+
+     Intent Bitmap : Internal
+
+       Update Time : Fri Mar 27 08:44:40 2026
+             State : active, degraded, reshaping 
+    Active Devices : 7
+   Working Devices : 8
+    Failed Devices : 0
+     Spare Devices : 1
+
+            Layout : left-symmetric-6
+        Chunk Size : 512K
+
+Consistency Policy : bitmap
+
+    Reshape Status : 31% complete
+     Delta Devices : 1, (7->8)
+        New Layout : left-symmetric
+
+              Name : UbuntuPlexStream:1  (local to host UbuntuPlexStream)
+              UUID : 5fc82d44:5632ccd6:57ff64dd:1622b7f3
+            Events : 433730
+
+    Number   Major   Minor   RaidDevice State
+       0       8       16        0      active sync   /dev/sdb
+       1       8       64        1      active sync   /dev/sde
+       7       8       48        2      active sync   /dev/sdd
+       4       8       32        3      active sync   /dev/sdc
+       6       8      112        4      active sync   /dev/sdh
+       5       8        0        5      active sync   /dev/sda
+       9       8       96        6      spare rebuilding   /dev/sdg
+       8       8       80        7      active sync   /dev/sdf
+
+--- Possible RAID/HBA controllers ---
+00:1f.2 SATA controller [0106]: Intel Corporation 9 Series Chipset Family SATA Controller [AHCI Mode] [8086:8c82]
+02:00.0 Serial Attached SCSI controller [0107]: Broadcom / LSI SAS3008 PCI-Express Fusion-MPT SAS-3 [1000:0097] (rev 02)
+09:00.0 SATA controller [0106]: ASMedia Technology Inc. ASM1062 Serial ATA Controller [1b21:0612] (rev 02)
+
+============================================================
+NETWORK
+============================================================
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eno1             UP             78:24:af:45:35:3f <BROADCAST,MULTICAST,UP,LOWER_UP> 
+wg0              UNKNOWN        <POINTOPOINT,NOARP,UP,LOWER_UP> 
+wg1000           UNKNOWN        <POINTOPOINT,NOARP,UP,LOWER_UP> 
+docker0          DOWN           9a:6f:65:1c:b0:26 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+
+--- Ethernet controllers ---
+00:19.0 Ethernet controller [0200]: Intel Corporation Ethernet Connection (2) I218-V [8086:15a1]
+
+============================================================
+FANS / SENSORS / THERMALS
+============================================================
+coretemp-isa-0000
+Adapter: ISA adapter
+Package id 0:  +41.0°C  (high = +80.0°C, crit = +100.0°C)
+Core 0:        +39.0°C  (high = +80.0°C, crit = +100.0°C)
+Core 1:        +41.0°C  (high = +80.0°C, crit = +100.0°C)
+Core 2:        +36.0°C  (high = +80.0°C, crit = +100.0°C)
+Core 3:        +34.0°C  (high = +80.0°C, crit = +100.0°C)
+
+acpitz-acpi-0
+Adapter: ACPI interface
+temp1:        +27.8°C  
+temp2:        +29.8°C  
+
+ucsi_source_psy_0_00081-i2c-0-08
+Adapter: NVIDIA GPU I2C adapter
+in0:           0.00 V  (min =  +0.00 V, max =  +0.00 V)
+curr1:         0.00 A  (max =  +0.00 A)
+
+
+--- hwmon fan inputs ---
+
+============================================================
+POWER / IPMI / PSU
+============================================================
+--- ipmitool fru ---
+
+--- ipmitool sdr (power/psu/fan/temp related) ---
+
+--- ipmitool dcmi power reading ---
+
+============================================================
+TOP LOAD INDICATORS
+============================================================
+--- Current uptime/load ---
+ 08:44:43 up 2 days, 13:02,  4 users,  load average: 2,46, 2,45, 2,38
+
+--- CPU usage snapshot ---
+top - 08:44:44 up 2 days, 13:02,  4 users,  load average: 2.46, 2.45, 2.38
+Tasks: 322 total,   2 running, 320 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  2.3 sy,  0.0 ni, 86.7 id, 10.2 wa,  0.0 hi,  0.8 si,  0.0 st
+MiB Mem :  15927.8 total,    843.8 free,   3113.7 used,  11970.3 buff/cache
+MiB Swap:   1768.6 total,   1768.1 free,      0.5 used.  12371.5 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 209086 root      20   0       0      0      0 R  13.3   0.0 624:22.42 md1_rai+
+ 228874 root      20   0 4880520 110844  50284 S   6.7   0.7   0:55.34 Plex Me+
+      1 root      20   0  169032  14652   8408 S   0.0   0.1   0:23.41 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.07 kthreadd
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     12 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     13 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tas+
+     14 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tas+
+     15 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tas+
+
+--- Memory usage snapshot ---
+               total       utilisé      libre     partagé tamp/cache   disponible
+Mem:            15Gi       3,0Gi       843Mi       114Mi        11Gi        12Gi
+Échange:      1,7Gi       0,0Ki       1,7Gi
+
+============================================================
+OPTIONAL: POWER-RELATED KERNEL/DRIVER INFO
+============================================================
+[214382.607216] sd 0:0:7:0: Power-on or device reset occurred
+[214799.686647] sd 0:0:0:0: Power-on or device reset occurred
+[215120.293465] sd 0:0:7:0: Power-on or device reset occurred
+[215122.352882] sd 0:0:7:0: Power-on or device reset occurred
+[215416.618679] sd 0:0:0:0: Power-on or device reset occurred
+[215605.645470] sd 0:0:7:0: Power-on or device reset occurred
+[215910.606765] sd 0:0:7:0: Power-on or device reset occurred
+[215910.698741] sd 0:0:0:0: Power-on or device reset occurred
+[216163.600928] sd 0:0:0:0: Power-on or device reset occurred
+[216437.699236] sd 0:0:7:0: Power-on or device reset occurred
+[216820.291314] sd 0:0:0:0: Power-on or device reset occurred
+[216940.553103] sd 0:0:0:0: Power-on or device reset occurred
+[217045.556072] sd 0:0:7:0: Power-on or device reset occurred
+[217378.929101] sd 0:0:0:0: Power-on or device reset occurred
+[217381.698558] sd 0:0:7:0: Power-on or device reset occurred
+[217970.736513] sd 0:0:0:0: Power-on or device reset occurred
+[218244.187177] sd 0:0:7:0: Power-on or device reset occurred
+[218853.103777] sd 0:0:0:0: Power-on or device reset occurred
+[219199.780928] sd 0:0:0:0: Power-on or device reset occurred
+[219528.907007] sd 0:0:7:0: Power-on or device reset occurred
+
+============================================================
+END OF EXTRACT
+Output saved to: server_power_extract_UbuntuPlexStream_2026-03-27_08-44-43.txt
+============================================================

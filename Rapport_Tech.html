@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Rapport Technicien</title>
+    <style>
+        /* ─── OVHcloud Industry UI – Design System ─── */
+        :root {
+            --ovh-navy:    #00185E;
+            --ovh-blue:    #0050D7;
+            --ovh-blue-lt: #d9e6ff;
+            --ovh-blue-bg: #eef3ff;
+            --ovh-gray-bg: #f5f5fa;
+            --ovh-border:  #dcdee2;
+            --ovh-text:    #1d2839;
+            --ovh-muted:   #6b7280;
+            --ovh-green:   #0c7346;
+            --ovh-red:     #c0392b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Source Sans Pro', 'Segoe UI', Arial, sans-serif;
+            background: var(--ovh-gray-bg);
+            color: var(--ovh-text);
+            font-size: 14px;
+        }
+
+        /* ─── Top nav bar ─── */
+        header {
+            background: var(--ovh-navy);
+            color: white;
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+        }
+
+        .header-logo {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: white;
+        }
+
+        .header-logo span {
+            color: #7db3ff;
+            font-weight: 400;
+            font-size: 0.85rem;
+            margin-left: 10px;
+        }
+
+        .admin-link {
+            margin-left: auto;
+            color: #c9dcff;
+            text-decoration: none;
+            border: 1px solid #3d66c9;
+            border-radius: 4px;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+        }
+
+        .admin-link:hover {
+            background: rgba(255,255,255,0.12);
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 28px auto;
+            padding: 0 16px;
+        }
+
+        /* ─── Cards ─── */
+        .card {
+            background: white;
+            border-radius: 4px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            border: 1px solid var(--ovh-border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+
+        .card h2 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--ovh-navy);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--ovh-blue-lt);
+        }
+
+        /* ─── Form elements ─── */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group.full { grid-column: 1 / -1; }
+
+        label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ovh-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        input, select, textarea {
+            padding: 7px 10px;
+            border: 1px solid var(--ovh-border);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            color: var(--ovh-text);
+            background: #fafbff;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--ovh-blue);
+            box-shadow: 0 0 0 2px rgba(0,80,215,0.15);
+            background: white;
+        }
+
+        textarea { resize: vertical; min-height: 90px; }
+
+        /* ─── Activity Table ─── */
+        .activity-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .activity-table th {
+            background: var(--ovh-blue-bg);
+            color: var(--ovh-navy);
+            padding: 8px 10px;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border-bottom: 2px solid var(--ovh-blue-lt);
+        }
+
+        .activity-table td {
+            vertical-align: top;
+            padding: 8px 6px;
+        }
+
+        .activity-table tbody tr {
+            border-bottom: 5px solid var(--ovh-gray-bg);
+        }
+
+        .activity-table tbody tr:last-child { border-bottom: none; }
+
+        .activity-name {
+            font-weight: 600;
+            color: var(--ovh-text);
+            padding-left: 10px !important;
+            white-space: nowrap;
+            width: 130px;
+            font-size: 0.88rem;
+        }
+
+        .activity-table .col-qty  { width: 85px; text-align: center; }
+        .activity-table .col-temps { width: 85px; text-align: center; }
+
+        .activity-table input {
+            width: 100%;
+            border: 1px solid var(--ovh-border);
+            background: #fafbff;
+            border-radius: 4px;
+            padding: 5px 8px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--ovh-text);
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .activity-table input:focus {
+            outline: none;
+            border-color: var(--ovh-blue);
+            box-shadow: 0 0 0 2px rgba(0,80,215,0.15);
+            background: white;
+        }
+
+        .activity-table input[type="number"] { text-align: center; }
+
+        .activity-table textarea {
+            width: 100%;
+            border: 1px solid var(--ovh-border);
+            background: #fafbff;
+            border-radius: 4px;
+            padding: 5px 8px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--ovh-text);
+            resize: vertical;
+            min-height: 70px;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .activity-table textarea:focus {
+            outline: none;
+            border-color: var(--ovh-blue);
+            box-shadow: 0 0 0 2px rgba(0,80,215,0.15);
+            background: white;
+        }
+
+        .fixed-row td { background: var(--ovh-gray-bg); }
+        .fixed-row .activity-name { color: var(--ovh-muted); font-style: italic; font-weight: 400; }
+
+        .fixed-time {
+            text-align: center;
+            font-weight: 700;
+            color: var(--ovh-blue);
+        }
+
+        .cell-na {
+            background: var(--ovh-gray-bg);
+            color: #c0c4cc;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        .basket-row {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--ovh-border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ovh-text);
+        }
+
+        .basket-row select { width: auto; }
+
+        /* ─── Buttons ─── */
+        .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+
+        .btn-save {
+            background: var(--ovh-blue);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 9px 22px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-save:hover { background: #0040b0; }
+
+        .btn-print {
+            background: white;
+            color: var(--ovh-blue);
+            border: 1px solid var(--ovh-blue);
+            border-radius: 4px;
+            padding: 9px 22px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-print:hover { background: var(--ovh-blue-bg); }
+
+        .btn-reset {
+            background: white;
+            color: var(--ovh-muted);
+            border: 1px solid var(--ovh-border);
+            border-radius: 4px;
+            padding: 9px 18px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-reset:hover { background: var(--ovh-gray-bg); }
+
+        /* ─── Toast ─── */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--ovh-navy);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-size: 0.88rem;
+            border-left: 4px solid var(--ovh-blue);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: all 0.25s;
+            z-index: 999;
+        }
+
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .actions { flex-direction: column; }
+        }
+
+        @media print {
+            body { background: white; }
+            header { position: static; box-shadow: none; }
+            .actions { display: none; }
+            .activity-table input,
+            .activity-table textarea { border: none; background: transparent; box-shadow: none; }
+            .basket-row select { border: none; }
+            .card { box-shadow: none; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="header-logo">
+            Tech Upgrade <span>/ Rapport d'activité</span>
+        </div>
+        <a class="admin-link" href="Admin_Rapports.html">Admin</a>
+    </header>
+
+    <form id="rapportForm">
+
+        <!-- INFORMATIONS GÉNÉRALES -->
+        <div class="card">
+            <h2>📋 Informations Générales</h2>
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label for="nom">Nom du technicien *</label>
+                    <select id="nom" required>
+                        <option value="">Selectionner un technicien</option>
+                        <option value="Comlan Houndenou">Comlan Houndenou</option>
+                        <option value="Danny Charron">Danny Charron</option>
+                        <option value="Faisal Hartiti">Faisal Hartiti</option>
+                        <option value="Ghilas Amri">Ghilas Amri</option>
+                        <option value="Guillaume Beaudoin">Guillaume Beaudoin</option>
+                        <option value="Jeremie Pregent">Jeremie Pregent</option>
+                        <option value="Kevin Durocher">Kevin Durocher</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Date *</label>
+                    <input type="date" id="date" required />
+                </div>
+                <div class="form-group">
+                    <label for="statut">Statut de la journée</label>
+                    <select id="statut">
+                        <option value="normale">✅ Journée normale</option>
+                        <option value="incident">⚠️ Incident signalé</option>
+                        <option value="incomplete">🔄 Tâches incomplètes</option>
+                        <option value="urgence">🚨 Urgence traitée</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="heure_debut">Heure de début</label>
+                    <input type="time" id="heure_debut" />
+                </div>
+                <div class="form-group">
+                    <label for="heure_fin">Heure de fin</label>
+                    <input type="time" id="heure_fin" />
+                </div>
+            </div>
+        </div>
+
+        <!-- TÂCHES RÉALISÉES -->
+        <div class="card">
+            <h2>🛠️ Tâches Réalisées</h2>
+            <table class="activity-table">
+                <thead>
+                    <tr>
+                        <th>Activité</th>
+                        <th>Compte Rendu</th>
+                        <th class="col-qty">Qty</th>
+                        <th class="col-temps">Temps</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-activity="Rackage">
+                        <td class="activity-name">Rackage</td>
+                        <td><textarea placeholder="Compte rendu…"></textarea></td>
+                        <td class="col-qty"><input type="number" min="0" step="1" placeholder="0" /></td>
+                        <td class="col-temps cell-na">—</td>
+                    </tr>
+                    <tr data-activity="Custo">
+                        <td class="activity-name">Custo</td>
+                        <td><textarea placeholder="Compte rendu…"></textarea></td>
+                        <td class="col-qty"><input type="number" min="0" step="1" placeholder="0" /></td>
+                        <td class="col-temps cell-na">—</td>
+                    </tr>
+                    <tr data-activity="Upgrades">
+                        <td class="activity-name">Upgrades</td>
+                        <td><textarea placeholder="Compte rendu…"></textarea></td>
+                        <td class="col-qty"><input type="number" min="0" step="1" placeholder="0" /></td>
+                        <td class="col-temps cell-na">—</td>
+                    </tr>
+                    <tr data-activity="To Fix">
+                        <td class="activity-name">To Fix</td>
+                        <td><textarea placeholder="Compte rendu…"></textarea></td>
+                        <td class="col-qty"><input type="number" min="0" step="1" placeholder="0" /></td>
+                        <td class="col-temps cell-na">—</td>
+                    </tr>
+                    <tr data-activity="Unrack">
+                        <td class="activity-name">Unrack</td>
+                        <td><textarea placeholder="Compte rendu…"></textarea></td>
+                        <td class="col-qty"><input type="number" min="0" step="1" placeholder="0" /></td>
+                        <td class="col-temps cell-na">—</td>
+                    </tr>
+                    <tr data-activity="Deploys">
+                        <td class="activity-name">Deploys</td>
+                        <td><textarea placeholder="Compte rendu…"></textarea></td>
+                        <td class="col-qty cell-na">—</td>
+                        <td class="col-temps"><input type="number" min="0" step="0.25" placeholder="0" /></td>
+                    </tr>
+                    <tr data-activity="Logistique">
+                        <td class="activity-name">Logistique</td>
+                        <td><textarea placeholder="Compte rendu…"></textarea></td>
+                        <td class="col-qty cell-na">—</td>
+                        <td class="col-temps"><input type="number" min="0" step="0.25" placeholder="0" /></td>
+                    </tr>
+                    <tr data-activity="Autres Missions">
+                        <td class="activity-name">Autres Missions</td>
+                        <td><textarea placeholder="Compte rendu…"></textarea></td>
+                        <td class="col-qty cell-na">—</td>
+                        <td class="col-temps"><input type="number" min="0" step="0.25" placeholder="0" /></td>
+                    </tr>
+                    <tr class="fixed-row">
+                        <td class="activity-name">Pause (2x 15 minutes)</td>
+                        <td colspan="2"></td>
+                        <td class="col-temps fixed-time">0.50</td>
+                    </tr>
+                    <tr class="fixed-row">
+                        <td class="activity-name">Top 5 (15 minutes)</td>
+                        <td colspan="2"></td>
+                        <td class="col-temps fixed-time">0.25</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="basket-row">
+                <label for="basket_vide">Basket vidé en Fin de journée ?</label>
+                <select id="basket_vide">
+                    <option value="oui">Yes</option>
+                    <option value="non">No</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- OBSERVATIONS & INCIDENTS -->
+        <div class="card">
+            <h2>⚠️ Observations & Incidents</h2>
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label for="observations">Observations générales</label>
+                    <textarea id="observations" placeholder="Notez toute anomalie, remarque ou point d'attention..."></textarea>
+                </div>
+                <div class="form-group full">
+                    <label for="incidents">Description d'incident (si applicable)</label>
+                    <textarea id="incidents" placeholder="Décrivez l'incident, les causes et les actions prises..."></textarea>
+                </div>
+                <div class="form-group full">
+                    <label for="actions_suivantes">Actions à prévoir / Suite à donner</label>
+                    <textarea id="actions_suivantes" placeholder="Travaux à planifier, pièces à commander, interventions futures..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="actions">
+            <button type="button" class="btn-reset" onclick="resetForm()">↺ Réinitialiser</button>
+            <button type="button" class="btn-print" onclick="window.print()">🖨️ Imprimer</button>
+            <button type="submit" class="btn-save">💾 Enregistrer le rapport</button>
+        </div>
+
+    </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+    import {
+        saveReport,
+        saveDraft,
+        loadDraft,
+        deleteDraft
+    } from './rapport-db.js';
+
+    const AUTOSAVE_DELAY_MS = 700;
+    let autosaveTimer = null;
+    const rapportForm = document.getElementById('rapportForm');
+
+    // Set today's date by default
+    document.getElementById('date').valueAsDate = new Date();
+
+    function collectActivities() {
+        const activities = [];
+        document.querySelectorAll('.activity-table tbody tr[data-activity]').forEach(row => {
+            activities.push({
+                activite: row.dataset.activity,
+                compte_rendu: row.querySelector('textarea')?.value || '',
+                qty: row.querySelector('.col-qty input')?.value || '',
+                temps: row.querySelector('.col-temps input')?.value || ''
+            });
+        });
+        return activities;
+    }
+
+    function buildRapportPayload() {
+        return {
+            technicien: document.getElementById('nom').value,
+            matricule: '',
+            date: document.getElementById('date').value,
+            site: '',
+            heure_debut: document.getElementById('heure_debut').value,
+            heure_fin: document.getElementById('heure_fin').value,
+            responsable: '',
+            statut_journee: document.getElementById('statut').value,
+            taches: collectActivities(),
+            basket_vide: document.getElementById('basket_vide').value,
+            observations: document.getElementById('observations').value,
+            incidents: document.getElementById('incidents').value,
+            actions_suivantes: document.getElementById('actions_suivantes').value
+        };
+    }
+
+    async function persistDraft(silent = true) {
+        const draft = {
+            ...buildRapportPayload(),
+            brouillon_sauvegarde_le: new Date().toISOString()
+        };
+        await saveDraft('rapport_tech', draft);
+        if (!silent) {
+            showToast('💾 Brouillon sauvegarde automatiquement.');
+        }
+    }
+
+    function scheduleDraftSave() {
+        clearTimeout(autosaveTimer);
+        autosaveTimer = setTimeout(() => {
+            persistDraft(true).catch(() => {
+                showToast('⚠️ Erreur lors de la sauvegarde auto.');
+            });
+        }, AUTOSAVE_DELAY_MS);
+    }
+
+    async function restoreDraft() {
+        const draft = await loadDraft('rapport_tech');
+        if (!draft) return;
+
+        try {
+            document.getElementById('nom').value = draft.technicien || '';
+            document.getElementById('date').value = draft.date || document.getElementById('date').value;
+            document.getElementById('heure_debut').value = draft.heure_debut || '';
+            document.getElementById('heure_fin').value = draft.heure_fin || '';
+            document.getElementById('statut').value = draft.statut_journee || 'normale';
+            document.getElementById('basket_vide').value = draft.basket_vide || 'oui';
+            document.getElementById('observations').value = draft.observations || '';
+            document.getElementById('incidents').value = draft.incidents || '';
+            document.getElementById('actions_suivantes').value = draft.actions_suivantes || '';
+
+            (draft.taches || []).forEach(activity => {
+                const row = document.querySelector(`.activity-table tbody tr[data-activity="${activity.activite}"]`);
+                if (!row) return;
+                const textarea = row.querySelector('textarea');
+                const qtyInput = row.querySelector('.col-qty input');
+                const tempsInput = row.querySelector('.col-temps input');
+                if (textarea) textarea.value = activity.compte_rendu || '';
+                if (qtyInput) qtyInput.value = activity.qty || '';
+                if (tempsInput) tempsInput.value = activity.temps || '';
+            });
+
+            showToast('🔁 Brouillon restaure apres reouverture de la page.');
+        } catch (error) {
+            await deleteDraft('rapport_tech');
+        }
+    }
+
+    restoreDraft().catch(() => {
+        showToast('⚠️ Impossible de restaurer le brouillon.');
+    });
+
+    rapportForm.addEventListener('input', scheduleDraftSave);
+    rapportForm.addEventListener('change', scheduleDraftSave);
+    window.addEventListener('beforeunload', () => {
+        persistDraft(true).catch(() => {});
+    });
+
+    // ─── Form submission ───
+    rapportForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const nom = document.getElementById('nom').value;
+        const date = document.getElementById('date').value;
+
+        if (!nom || !date) {
+            showToast('⚠️ Veuillez remplir tous les champs obligatoires.');
+            return;
+        }
+
+        const rapport = {
+            ...buildRapportPayload(),
+            soumis_le: new Date().toISOString()
+        };
+
+        const savedId = await saveReport(rapport);
+        await deleteDraft('rapport_tech');
+
+        showToast(`✅ Rapport enregistré avec succès ! (ID ${savedId})`);
+        console.log('Rapport sauvegardé :', rapport);
+    });
+
+    async function resetForm() {
+        if (!confirm('Réinitialiser le formulaire ? Toutes les données non sauvegardées seront perdues.')) return;
+        rapportForm.reset();
+        document.getElementById('date').valueAsDate = new Date();
+        await deleteDraft('rapport_tech');
+        showToast('🔄 Formulaire réinitialisé.');
+    }
+
+    window.resetForm = function () {
+        resetForm().catch(() => {
+            showToast('⚠️ Erreur lors de la réinitialisation.');
+        });
+    };
+
+    // ─── Toast ───
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+</script>
+
+</body>
+</html>

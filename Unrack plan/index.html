@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unrack Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="bg-noise"></div>
+  <main class="layout">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Operations</p>
+        <h1>Unrack Server Planner</h1>
+        <p class="subtitle">
+          Selection automatisee par rack, gamme, taille serveur et data center, avec prevention des doublons deja planifies.
+        </p>
+      </div>
+      <div class="status-pill" id="loadStatus">Aucun extract charge</div>
+    </header>
+
+    <section class="card grid-2">
+      <div>
+        <h2>1) Charger extract</h2>
+        <p class="hint">Format attendu: .xlsx avec colonnes serverId, hardware_profile, sales_product_category, datacenter_building, rack.</p>
+        <label class="file-input">
+          <span>Choisir fichier Excel</span>
+          <input id="fileInput" type="file" accept=".xlsx,.xls" />
+        </label>
+      </div>
+      <div>
+        <h2>Metriques</h2>
+        <div class="metrics">
+          <div><span>Total lignes</span><strong id="metricRows">0</strong></div>
+          <div><span>Eligibles</span><strong id="metricEligible">0</strong></div>
+          <div><span>Deja planifies</span><strong id="metricPlanned">0</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2) Filtres metier</h2>
+      <div class="filters">
+        <div class="filter-block">
+          <h3>Gamme (sales_product_category)</h3>
+          <div id="categoryFilters" class="check-grid"></div>
+        </div>
+        <div class="filter-block">
+          <h3>Taille serveur (extraite de hardware_profile)</h3>
+          <div id="sizeFilters" class="check-grid"></div>
+        </div>
+        <div class="filter-block">
+          <h3>Data Center (datacenter_building, multi-selection)</h3>
+          <div id="dcFilters" class="check-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3) Parametres de sortie</h2>
+      <div class="controls">
+        <label>
+          Nb serveurs par liste
+          <input id="serversPerList" type="number" min="1" step="1" value="10" />
+        </label>
+        <label>
+          Nb listes a generer
+          <input id="listCount" type="number" min="1" step="1" value="2" />
+        </label>
+        <label>
+          Priorite de tri
+          <select id="sortMode">
+            <option value="rack">Rack (par defaut)</option>
+            <option value="rackThenId">Rack puis serverId</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button id="previewBtn" class="btn ghost">Previsualiser eligibles</button>
+        <button id="generateBtn" class="btn primary">Generer listes</button>
+        <button id="clearPlannedBtn" class="btn danger">Reinitialiser historique planifie</button>
+      </div>
+      <p id="message" class="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Serveurs eligibles (tries par rack)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>rack</th>
+              <th>serverId</th>
+              <th>hardware_profile</th>
+              <th>taille_U</th>
+              <th>sales_product_category</th>
+              <th>datacenter_building</th>
+              <th>etat</th>
+            </tr>
+          </thead>
+          <tbody id="eligibleTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Listes generees</h2>
+      <div id="listsOutput" class="lists"></div>
+    </section>
+  </main>
+</body>
+</html>
